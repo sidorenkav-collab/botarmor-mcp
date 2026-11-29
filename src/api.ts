@@ -15,7 +15,7 @@ type Fetch = typeof fetch;
 function explain(status: number, apiMessage: string): string {
   switch (status) {
     case 401:
-      return "BotArmor rejected the API key. Check BOTARMOR_API_KEY (it starts with ba_live_; create one in the BotArmor dashboard, tab API).";
+      return "BotArmor rejected the API key. Check BOTARMOR_API_KEY (it starts with ba_live_; create one at https://app.botarmor.eu/app/?ref=mcp, tab API).";
     case 402:
       return `No audit credit left on this BotArmor account (${apiMessage}). Buy a pack or upgrade the plan in the dashboard.`;
     case 403:
@@ -39,7 +39,7 @@ export class BotArmorClient {
     private readonly baseUrl: string = DEFAULT_BASE_URL,
     private readonly fetchImpl: Fetch = fetch,
   ) {
-    if (!apiKey) throw new BotArmorError("BOTARMOR_API_KEY is not set. Add it to the MCP server's environment (claude mcp add botarmor -e BOTARMOR_API_KEY=ba_live_... -- npx -y @botarmor/mcp).");
+    if (!apiKey) throw new BotArmorError("BOTARMOR_API_KEY is not set. Create a free account and a key at https://app.botarmor.eu/app/?ref=mcp (tab API), then add it to the MCP server's environment (claude mcp add botarmor -e BOTARMOR_API_KEY=ba_live_... -- npx -y @botarmor/mcp).");
   }
 
   async request<T = any>(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<T> {

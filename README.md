@@ -61,7 +61,7 @@ Your API key stays in your MCP client's configuration. The assistant never recei
 
 ## Get an API key
 
-Create a key in the [BotArmor dashboard](https://app.botarmor.eu/app/), tab **API**. It starts with `ba_live_`. In the examples below, replace `ba_live_xxx` with it. Keep the key out of your repository: use user-level configuration, or an environment variable.
+No account yet? [Create one for free](https://app.botarmor.eu/app/?ref=mcp) and make a key in the **API** tab. It starts with `ba_live_`. In the examples below, replace `ba_live_xxx` with it. Keep the key out of your repository: use user-level configuration, or an environment variable.
 
 ## Connect your assistant
 
